@@ -1,0 +1,188 @@
+/* --- Ogólne style i Reset --- */
+:root {
+    --primary-color: #2c3e50; /* Ciemny granat */
+    --accent-color: #3498db;  /* Jasny niebieski */
+    --text-color: #333;
+    --bg-color: #ecf0f1;      /* Jasny szary / lód */
+    --menu-bg: #222;          /* Tło menu */
+}
+ 
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    line-height: 1.6;
+    overflow-x: hidden; /* Ukrywa pasek przewijania przy wysuwaniu menu */
+}
+ 
+/* --- Nagłówek (Hero) --- */
+.hero-section {
+    background-image: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?q=80&w=1200&auto=format&fit=crop');
+    background-size: cover;
+    background-position: center;
+    color: white;
+    text-align: center;
+    padding: 100px 20px;
+    margin-bottom: 40px;
+}
+ 
+.small-hero {
+    padding: 50px 20px; /* Mniejszy nagłówek dla podstron */
+}
+ 
+.hero-content h1 {
+    font-size: 3.5rem;
+    margin: 0;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.7);
+}
+ 
+/* --- MENU BOCZNE (Wysuwane - CSS Magic) --- */
+#side-menu {
+    position: fixed;
+    right: 0;
+    top: 20%; /* Wysokość od góry ekranu */
+    width: 250px;
+    background-color: var(--menu-bg);
+    padding: 20px;
+    border-radius: 10px 0 0 10px;
+    box-shadow: -2px 2px 10px rgba(0,0,0,0.3);
+    
+    /* KLUCZOWE DLA EFEKTU: */
+    transform: translateX(200px); /* Chowamy menu w prawo (zostawiamy 50px) */
+    transition: transform 0.4s cubic-bezier(0.25, 0.8, 0.25, 1); /* Płynna animacja */
+    z-index: 1000;
+}
+ 
+/* Efekt po najechaniu myszką */
+#side-menu:hover {
+    transform: translateX(0); /* Wysuwamy menu całkowicie */
+}
+ 
+.menu-label {
+    color: white;
+    font-weight: bold;
+    margin-bottom: 20px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    /* Ikona "burgera" widoczna gdy menu schowane */
+    position: absolute;
+    left: 15px;
+    top: 20px;
+    writing-mode: vertical-rl; /* Tekst pionowy gdy schowane */
+    text-orientation: mixed;
+    height: 100px;
+}
+ 
+#side-menu:hover .menu-label {
+    writing-mode: horizontal-tb; /* Tekst poziomy gdy wysunięte */
+    position: static;
+    height: auto;
+    border-bottom: 1px solid #555;
+    padding-bottom: 10px;
+}
+ 
+#side-menu ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    opacity: 0; /* Ukryj linki gdy menu schowane */
+    transition: opacity 0.2s;
+}
+ 
+#side-menu:hover ul {
+    opacity: 1; /* Pokaż linki po najechaniu */
+    transition-delay: 0.2s;
+}
+ 
+#side-menu li {
+    margin-bottom: 10px;
+}
+ 
+#side-menu a {
+    color: #bbb;
+    text-decoration: none;
+    display: block;
+    padding: 10px;
+    border-radius: 4px;
+    transition: all 0.3s;
+}
+ 
+#side-menu a:hover, #side-menu a.active {
+    background-color: var(--accent-color);
+    color: white;
+    padding-left: 15px;
+}
+ 
+/* --- Układ Treści (Zygzak / Przeplatane) --- */
+.container {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+ 
+.content-block {
+    display: flex;
+    align-items: center;
+    gap: 40px;
+    margin-bottom: 60px;
+    background: white;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+}
+ 
+/* Co druga sekcja odwrócona (tekst po prawej) */
+.content-block.reverse {
+    flex-direction: row-reverse;
+}
+ 
+.content-block .text {
+    flex: 1;
+}
+ 
+.content-block .image {
+    flex: 1;
+}
+ 
+.content-block img {
+    width: 100%;
+    border-radius: 8px;
+    transition: transform 0.3s;
+}
+ 
+.content-block img:hover {
+    transform: scale(1.02);
+}
+ 
+h2 {
+    color: var(--primary-color);
+    border-left: 5px solid var(--accent-color);
+    padding-left: 15px;
+}
+ 
+/* --- Stopka --- */
+footer {
+    background-color: var(--primary-color);
+    color: white;
+    text-align: center;
+    padding: 20px;
+    margin-top: 50px;
+}
+ 
+/* Responsywność (Telefony) */
+@media (max-width: 768px) {
+    .content-block, .content-block.reverse {
+        flex-direction: column;
+    }
+    
+    #side-menu {
+        transform: translateX(0); /* Na telefonie menu zawsze widoczne na dole lub górze - tu uproszczone */
+        width: 50px;
+        top: 100px;
+    }
+    #side-menu:hover {
+        width: 200px;
+    }
+}
